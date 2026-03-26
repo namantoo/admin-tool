@@ -1,0 +1,31 @@
+# ---- Environment ----
+.env
+.env.local
+.env.*.local
+
+# ---- Frontend ----
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/coverage/
+
+# ---- Backend ----
+backend/target/
+backend/*.log
+
+# ---- Docker ----
+postgres_data/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- IDE ----
+.idea/
+.vscode/settings.json
+*.iml
+
+# ---- Logs ----
+*.log
+logs/

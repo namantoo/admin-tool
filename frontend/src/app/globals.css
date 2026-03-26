@@ -1,0 +1,95 @@
+/**
+ * ============================================================
+ *  GLOBAL STYLES
+ *  CSS custom properties for fine-grained theming.
+ *  Override these to retheme without touching components.
+ * ============================================================
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ---- Layout ---- */
+    --sidebar-width: 240px;
+    --topnav-height: 56px;
+    --radius: 0.5rem;
+
+    /* ---- Sidebar deep-navy palette (matches v1-portfolio) ---- */
+    --sidebar-bg:     #050816;
+    --sidebar-card:   #151030;
+    --sidebar-hover:  #1a1445;
+    --sidebar-active: #2d1b69;
+    --sidebar-text:   #aaa6c3;
+    --sidebar-icon:   #7c6dcf;
+    --sidebar-border: #1e1b4b;
+
+    /* ---- Brand accent ---- */
+    --primary:       #7c3aed;
+    --primary-hover: #6d28d9;
+    --primary-light: #ede9fe;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-font-smoothing: antialiased; }
+
+  body { @apply bg-surface-muted text-gray-900 font-sans; }
+}
+
+@layer components {
+  /* ---- Cards ---- */
+  .card {
+    @apply bg-white rounded-xl border border-surface-border p-6;
+    box-shadow: 0px 1px 8px 0px rgba(33, 30, 53, 0.07);
+  }
+
+  .card-dark {
+    background: var(--sidebar-card);
+    @apply rounded-xl border p-6;
+    border-color: var(--sidebar-border);
+    box-shadow: 0px 10px 40px -10px #211e35;
+  }
+
+  /* ---- Buttons ---- */
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-medium px-4 py-2 rounded-lg
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           text-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-surface-border hover:bg-surface-muted text-gray-700
+           font-medium px-4 py-2 rounded-lg transition-colors duration-150 text-sm;
+  }
+
+  .btn-danger {
+    @apply bg-danger hover:bg-danger-hover text-white font-medium px-4 py-2 rounded-lg
+           transition-colors duration-150 text-sm;
+  }
+
+  /* ---- Inputs ---- */
+  .input-field {
+    @apply w-full border border-surface-border rounded-lg px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
+           transition bg-white;
+  }
+
+  /* ---- Badges ---- */
+  .badge-active {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-success-light text-green-800;
+  }
+  .badge-inactive {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-gray-100 text-gray-500;
+  }
+  .badge-admin {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+           bg-primary-light text-primary-text;
+  }
+}

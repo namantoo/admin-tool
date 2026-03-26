@@ -1,0 +1,22 @@
+##############################################################
+#  docker-compose.dev.yml — only the database for local dev
+#  Usage:
+#    docker compose -f docker-compose.dev.yml up -d
+#    # then run backend and frontend natively
+##############################################################
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       admintool
+      POSTGRES_USER:     admintool
+      POSTGRES_PASSWORD: admintool
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_dev_data:
