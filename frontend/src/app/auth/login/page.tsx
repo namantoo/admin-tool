@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,91 +11,119 @@ import { AxiosError } from "axios";
 
 const schema = z.object({
   email: z.string().email("Invalid email"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().min(6, "At least 6 characters"),
 });
-
 type FormData = z.infer<typeof schema>;
 
 export default function LoginPage() {
   const { login } = useAuth();
   const [serverError, setServerError] = useState("");
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: zodResolver(schema) });
+  const { register, handleSubmit, formState: { errors, isSubmitting } } =
+    useForm<FormData>({ resolver: zodResolver(schema) });
 
   const onSubmit = async (data: FormData) => {
     setServerError("");
     try {
       await login(data.email, data.password);
     } catch (err) {
-      const axiosErr = err as AxiosError<{ error: string }>;
-      setServerError(axiosErr.response?.data?.error ?? "Login failed. Please try again.");
+      const e = err as AxiosError<{ error: string }>;
+      setServerError(e.response?.data?.error ?? "Invalid credentials.");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-muted">
-      <div className="w-full max-w-sm">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-gray-900">{APP_CONFIG.name}</h1>
-          <p className="text-gray-500 text-sm mt-1">{APP_CONFIG.tagline}</p>
+    <div
+      className="min-h-screen flex"
+      style={{ background: "var(--cream)" }}
+    >
+      {/* Left panel */}
+      <div
+        className="hidden lg:flex flex-col justify-between w-64 px-8 py-10 shrink-0"
+        style={{ borderRight: "1px solid var(--border)" }}
+      >
+        <div>
+          <p className="font-display font-semibold text-[var(--ink)]">{APP_CONFIG.name}</p>
+          <p className="text-xs text-[var(--ink-muted)] mt-1">{APP_CONFIG.tagline}</p>
         </div>
+        <p className="text-xs text-[var(--ink-faint)]">{APP_CONFIG.location}</p>
+      </div>
 
-        <div className="card">
-          <h2 className="text-lg font-semibold text-gray-900 mb-6">Sign in</h2>
+      {/* Main */}
+      <div className="flex-1 flex items-center justify-center px-6">
+        <div className="w-full max-w-sm">
+
+          {/* Mobile logo */}
+          <div className="lg:hidden mb-10">
+            <p className="font-display font-semibold text-[var(--ink)] text-lg">{APP_CONFIG.name}</p>
+          </div>
+
+          <div className="mb-8">
+            <span className="label-rouge">
+              <span className="text-[var(--rouge)] mr-1.5">•</span>
+              Sign in
+            </span>
+            <h1 className="font-display font-bold text-[var(--ink)] text-3xl mt-3 leading-tight">
+              Welcome back.
+            </h1>
+            <p className="text-[var(--ink-muted)] text-sm mt-2">
+              Enter your credentials to access the dashboard.
+            </p>
+          </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-xs text-[var(--ink-muted)] uppercase tracking-widest mb-1.5">
                 Email
               </label>
               <input
                 type="email"
                 autoComplete="email"
+                placeholder="admin@example.com"
                 {...register("email")}
                 className="input-field"
-                placeholder="admin@example.com"
               />
               {errors.email && (
-                <p className="text-xs text-danger mt-1">{errors.email.message}</p>
+                <p className="text-xs text-[var(--rouge)] mt-1">{errors.email.message}</p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-xs text-[var(--ink-muted)] uppercase tracking-widest mb-1.5">
                 Password
               </label>
               <input
                 type="password"
                 autoComplete="current-password"
+                placeholder="••••••••"
                 {...register("password")}
                 className="input-field"
-                placeholder="••••••••"
               />
               {errors.password && (
-                <p className="text-xs text-danger mt-1">{errors.password.message}</p>
+                <p className="text-xs text-[var(--rouge)] mt-1">{errors.password.message}</p>
               )}
             </div>
 
             {serverError && (
-              <div className="rounded bg-danger-light border border-danger/20 px-3 py-2 text-sm text-danger">
-                {serverError}
-              </div>
+              <p className="text-sm text-[var(--rouge)]">{serverError}</p>
             )}
 
-            <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
-              {isSubmitting ? "Signing in…" : "Sign in"}
+            <button type="submit" disabled={isSubmitting} className="btn-primary w-full mt-2">
+              {isSubmitting ? "Signing in…" : "Sign in →"}
             </button>
           </form>
-        </div>
 
-        <p className="text-center text-xs text-gray-400 mt-6">
-          {APP_CONFIG.company}
-        </p>
+          <p className="text-xs text-[var(--ink-muted)] mt-6 text-center">
+            No account?{" "}
+            <Link href="/auth/register" className="text-[var(--ink)] underline underline-offset-2">
+              Register here
+            </Link>
+          </p>
+
+          <p className="text-xs text-[var(--ink-faint)] mt-8 text-center">
+            {APP_CONFIG.company}
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -23,18 +23,26 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+        className="absolute inset-0"
+        style={{ background: "rgba(17,17,17,0.35)", backdropFilter: "blur(2px)" }}
         onClick={onClose}
       />
       {/* Panel */}
-      <div className="relative bg-white rounded-xl shadow-xl w-full max-w-md mx-4 p-6 z-10">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+      <div
+        className="relative w-full max-w-md mx-4 p-7 z-10 rounded"
+        style={{
+          background: "var(--cream)",
+          border: "1px solid var(--border)",
+          boxShadow: "0 8px 40px 0 rgba(0,0,0,0.10)",
+        }}
+      >
+        <div className="flex items-center justify-between mb-6">
+          <p className="font-display font-semibold text-[var(--ink)] text-base">{title}</p>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            className="text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
         {children}

@@ -1,48 +1,47 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { usersApi } from "@/lib/api";
 import { UserTable } from "@/components/ui/UserTable";
 import { Modal } from "@/components/ui/Modal";
+import { useToast } from "@/components/ui/Toast";
 import type { User } from "@/types";
 
 export default function UsersPage() {
+  const { toast } = useToast();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [editTarget, setEditTarget] = useState<User | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
   const [editForm, setEditForm] = useState({ name: "", role: "", active: true });
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
 
-  const fetchUsers = () => {
+  const fetchUsers = useCallback(() => {
     setLoading(true);
-    usersApi
-      .getAll()
+    usersApi.getAll()
       .then((res) => setUsers(res.data))
-      .catch(console.error)
+      .catch(() => toast("Failed to load users", "error"))
       .finally(() => setLoading(false));
-  };
+  }, [toast]);
 
-  useEffect(fetchUsers, []);
+  useEffect(fetchUsers, [fetchUsers]);
 
   const openEdit = (user: User) => {
     setEditTarget(user);
     setEditForm({ name: user.name, role: user.role, active: user.active });
-    setError("");
   };
 
   const handleSave = async () => {
     if (!editTarget) return;
     setSaving(true);
-    setError("");
     try {
       await usersApi.update(editTarget.id, editForm);
+      toast("User updated successfully", "success");
       fetchUsers();
       setEditTarget(null);
     } catch (err: unknown) {
       const e = err as { response?: { data?: { error?: string } } };
-      setError(e.response?.data?.error ?? "Failed to save changes");
+      toast(e.response?.data?.error ?? "Failed to save changes", "error");
     } finally {
       setSaving(false);
     }
@@ -53,47 +52,64 @@ export default function UsersPage() {
     setSaving(true);
     try {
       await usersApi.delete(deleteTarget.id);
+      toast(`${deleteTarget.name} deleted`, "success");
       fetchUsers();
       setDeleteTarget(null);
     } catch {
-      /* handled globally */
+      toast("Failed to delete user", "error");
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="px-8 py-10 space-y-8">
+
+      {/* Header */}
+      <div className="flex items-end justify-between">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900">Users</h2>
-          <p className="text-sm text-gray-500 mt-1">
-            {users.length} user{users.length !== 1 ? "s" : ""} registered
+          <span className="label-rouge">
+            <span className="text-[var(--rouge)] mr-1.5">•</span>
+            User Management
+          </span>
+          <h1 className="font-display font-bold text-[var(--ink)] text-4xl mt-3 leading-tight">
+            Users.
+          </h1>
+          <p className="text-[var(--ink-muted)] text-sm mt-2">
+            {loading ? "Loading…" : `${users.length} registered user${users.length !== 1 ? "s" : ""}`}
           </p>
         </div>
       </div>
 
+      {/* Table */}
       {loading ? (
-        <div className="flex items-center justify-center h-48">
-          <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+        <div className="space-y-2">
+          {[...Array(5)].map((_, i) => (
+            <div key={i} className="h-12 rounded" style={{ background: "var(--cream-dark)" }} />
+          ))}
         </div>
       ) : (
         <UserTable users={users} onEdit={openEdit} onDelete={setDeleteTarget} />
       )}
 
-      {/* Edit Modal */}
-      <Modal open={!!editTarget} onClose={() => setEditTarget(null)} title="Edit User">
+      {/* ── Edit Modal ───────────────────────────────────── */}
+      <Modal open={!!editTarget} onClose={() => setEditTarget(null)} title="Edit user">
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+            <label className="block text-xs text-[var(--ink-muted)] uppercase tracking-widest mb-1.5">
+              Name
+            </label>
             <input
               className="input-field"
               value={editForm.name}
               onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
             />
           </div>
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
+            <label className="block text-xs text-[var(--ink-muted)] uppercase tracking-widest mb-1.5">
+              Role
+            </label>
             <select
               className="input-field"
               value={editForm.role}
@@ -103,19 +119,20 @@ export default function UsersPage() {
               <option value="ROLE_ADMIN">Admin</option>
             </select>
           </div>
-          <div className="flex items-center gap-2">
+
+          <div className="flex items-center gap-2.5">
             <input
               type="checkbox"
-              id="active"
+              id="active-toggle"
               checked={editForm.active}
               onChange={(e) => setEditForm((f) => ({ ...f, active: e.target.checked }))}
-              className="rounded border-surface-border text-primary focus:ring-primary"
+              className="rounded border-[var(--border)]"
             />
-            <label htmlFor="active" className="text-sm font-medium text-gray-700">
-              Active
+            <label htmlFor="active-toggle" className="text-sm text-[var(--ink)]">
+              Active account
             </label>
           </div>
-          {error && <p className="text-sm text-danger">{error}</p>}
+
           <div className="flex gap-2 pt-2">
             <button className="btn-primary flex-1" onClick={handleSave} disabled={saving}>
               {saving ? "Saving…" : "Save changes"}
@@ -127,16 +144,17 @@ export default function UsersPage() {
         </div>
       </Modal>
 
-      {/* Delete Confirm Modal */}
-      <Modal open={!!deleteTarget} onClose={() => setDeleteTarget(null)} title="Delete User">
-        <div className="space-y-4">
-          <p className="text-sm text-gray-600">
-            Are you sure you want to delete{" "}
-            <span className="font-semibold">{deleteTarget?.name}</span>? This action cannot be undone.
+      {/* ── Delete Confirm Modal ─────────────────────────── */}
+      <Modal open={!!deleteTarget} onClose={() => setDeleteTarget(null)} title="Delete user">
+        <div className="space-y-5">
+          <p className="text-sm text-[var(--ink-muted)]">
+            Are you sure you want to permanently delete{" "}
+            <span className="text-[var(--ink)] font-medium">{deleteTarget?.name}</span>?
+            This action cannot be undone.
           </p>
           <div className="flex gap-2">
             <button className="btn-danger flex-1" onClick={handleDelete} disabled={saving}>
-              {saving ? "Deleting…" : "Delete"}
+              {saving ? "Deleting…" : "Delete user"}
             </button>
             <button className="btn-secondary flex-1" onClick={() => setDeleteTarget(null)}>
               Cancel

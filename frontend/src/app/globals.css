@@ -1,12 +1,11 @@
 /**
  * ============================================================
- *  GLOBAL STYLES
- *  CSS custom properties for fine-grained theming.
- *  Override these to retheme without touching components.
+ *  GLOBAL STYLES — NaPro editorial design system
+ *  Change CSS custom properties below to retheme globally.
  * ============================================================
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -14,82 +13,134 @@
 
 @layer base {
   :root {
-    /* ---- Layout ---- */
-    --sidebar-width: 240px;
-    --topnav-height: 56px;
-    --radius: 0.5rem;
+    /* ── Layout ── */
+    --sidebar-width:  260px;
+    --topnav-height:  52px;
 
-    /* ---- Sidebar deep-navy palette (matches v1-portfolio) ---- */
-    --sidebar-bg:     #050816;
-    --sidebar-card:   #151030;
-    --sidebar-hover:  #1a1445;
-    --sidebar-active: #2d1b69;
-    --sidebar-text:   #aaa6c3;
-    --sidebar-icon:   #7c6dcf;
-    --sidebar-border: #1e1b4b;
+    /* ── Palette (mirrors tailwind.config.ts) ── */
+    --cream:          #EDEBE3;
+    --cream-dark:     #E4E1D8;
+    --ink:            #111111;
+    --ink-muted:      #717171;
+    --ink-faint:      #AAAAAA;
+    --rouge:          #E53E2D;
+    --border:         #D8D4CA;
+    --border-strong:  #B8B4AA;
 
-    /* ---- Brand accent ---- */
-    --primary:       #7c3aed;
-    --primary-hover: #6d28d9;
-    --primary-light: #ede9fe;
+    /* ── Sidebar ── */
+    --sidebar-bg:     #EDEBE3;
+    --sidebar-hover:  #E4E1D8;
+    --sidebar-active: #DEDAD0;
+    --sidebar-border: #D8D4CA;
   }
 
   * { box-sizing: border-box; }
-
   html { -webkit-font-smoothing: antialiased; }
-
-  body { @apply bg-surface-muted text-gray-900 font-sans; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+  }
 }
 
 @layer components {
-  /* ---- Cards ---- */
+
+  /* ── Cards / surfaces ─────────────────────────────────────── */
   .card {
-    @apply bg-white rounded-xl border border-surface-border p-6;
-    box-shadow: 0px 1px 8px 0px rgba(33, 30, 53, 0.07);
+    background: var(--cream);
+    border: 1px solid var(--border);
+    @apply rounded p-6;
   }
 
-  .card-dark {
-    background: var(--sidebar-card);
-    @apply rounded-xl border p-6;
-    border-color: var(--sidebar-border);
-    box-shadow: 0px 10px 40px -10px #211e35;
+  .card-white {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    @apply rounded p-6;
   }
 
-  /* ---- Buttons ---- */
+  /* ── Stat block (bordered, no fill) ──────────────────────── */
+  .stat-block {
+    border: 1px solid var(--border);
+    @apply p-6 rounded;
+  }
+
+  /* ── Buttons ──────────────────────────────────────────────── */
   .btn-primary {
-    @apply bg-primary hover:bg-primary-hover text-white font-medium px-4 py-2 rounded-lg
-           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed
-           text-sm;
+    background: var(--ink);
+    color: #ffffff;
+    @apply text-sm font-medium px-5 py-2.5 rounded
+           transition-colors duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
   }
+  .btn-primary:hover:not(:disabled) { background: #333333; }
 
   .btn-secondary {
-    @apply bg-white border border-surface-border hover:bg-surface-muted text-gray-700
-           font-medium px-4 py-2 rounded-lg transition-colors duration-150 text-sm;
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border-strong);
+    @apply text-sm font-medium px-5 py-2.5 rounded
+           transition-colors duration-150;
   }
+  .btn-secondary:hover { background: var(--cream-dark); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-muted);
+    @apply text-sm font-medium px-4 py-2 rounded
+           transition-colors duration-150;
+  }
+  .btn-ghost:hover { background: var(--cream-dark); color: var(--ink); }
 
   .btn-danger {
-    @apply bg-danger hover:bg-danger-hover text-white font-medium px-4 py-2 rounded-lg
-           transition-colors duration-150 text-sm;
+    background: var(--rouge);
+    color: #ffffff;
+    @apply text-sm font-medium px-5 py-2.5 rounded
+           transition-colors duration-150
+           disabled:opacity-40 disabled:cursor-not-allowed;
   }
+  .btn-danger:hover:not(:disabled) { background: #C9341F; }
 
-  /* ---- Inputs ---- */
+  /* ── Inputs ──────────────────────────────────────────────── */
   .input-field {
-    @apply w-full border border-surface-border rounded-lg px-3 py-2 text-sm
-           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
-           transition bg-white;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    @apply w-full rounded px-3 py-2.5 text-sm
+           placeholder:text-[var(--ink-faint)]
+           focus:outline-none focus:border-[var(--ink)]
+           transition-colors duration-150;
   }
 
-  /* ---- Badges ---- */
+  /* ── Labels / micro text ─────────────────────────────────── */
+  .label-micro {
+    color: var(--ink-muted);
+    @apply text-2xs uppercase tracking-widest font-medium;
+  }
+
+  .label-rouge {
+    color: var(--rouge);
+    @apply text-2xs uppercase tracking-widest font-medium;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────── */
   .badge-active {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-           bg-success-light text-green-800;
+    background: #F0FAF4;
+    color: #2D7D46;
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
   }
   .badge-inactive {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-           bg-gray-100 text-gray-500;
+    background: var(--cream-dark);
+    color: var(--ink-muted);
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
   }
   .badge-admin {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
-           bg-primary-light text-primary-text;
+    background: #111111;
+    color: #ffffff;
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-user {
+    background: var(--cream-dark);
+    color: var(--ink-muted);
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
   }
 }

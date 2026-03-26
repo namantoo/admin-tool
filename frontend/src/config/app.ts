@@ -1,21 +1,22 @@
 /**
  * ============================================================
- *  APP CONFIG — change everything about the app from here
+ *  APP CONFIG — change everything about the app from here.
+ *  No hunting through components needed.
  * ============================================================
- *
- *  Want to repurpose this for a different domain?
- *  Update the values below — no hunting through components.
  */
 
 export const APP_CONFIG = {
-  /** Displayed in the sidebar, browser tab, and meta tags */
+  /** Brand name shown in sidebar and browser tab */
   name: "AdminTool",
 
-  /** Short tagline shown on the login page */
-  tagline: "Internal Admin Panel",
+  /** Short line under the logo */
+  tagline: "Internal Operations",
 
-  /** Company / org name in footer */
-  company: "Your Company",
+  /** Company / org shown on login page */
+  company: "NaPro Solutions",
+
+  /** City / location shown at bottom of sidebar */
+  location: "New Delhi, India",
 
   /** API base URL — override with NEXT_PUBLIC_API_URL env var */
   apiUrl: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080",
@@ -24,8 +25,8 @@ export const APP_CONFIG = {
 /**
  * ============================================================
  *  NAVIGATION
- *  Add, remove, or reorder sidebar links here.
- *  icon: name from lucide-react (https://lucide.dev/icons)
+ *  Edit this array to add/remove/reorder sidebar links.
+ *  icon: a name from lucide-react (https://lucide.dev/icons)
  * ============================================================
  */
 export const NAV_ITEMS = [

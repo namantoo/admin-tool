@@ -1,23 +1,23 @@
 interface StatCardProps {
   label: string;
   value: number | string;
-  icon?: React.ReactNode;
-  trend?: string;
+  sub?: string;
 }
 
-export function StatCard({ label, value, icon, trend }: StatCardProps) {
+/**
+ * Bordered stat block — flat, no fill, no shadow.
+ * Matches the napro.vercel.app stat row aesthetic.
+ */
+export function StatCard({ label, value, sub }: StatCardProps) {
   return (
-    <div className="card flex items-start justify-between">
+    <div className="stat-block flex flex-col gap-2">
+      <p className="font-display font-bold text-3xl text-[var(--ink)] leading-none">
+        {value}
+      </p>
       <div>
-        <p className="text-sm text-gray-500 font-medium">{label}</p>
-        <p className="text-3xl font-bold text-gray-900 mt-1">{value}</p>
-        {trend && <p className="text-xs text-gray-400 mt-1">{trend}</p>}
+        <p className="label-micro">{label}</p>
+        {sub && <p className="text-xs text-[var(--ink-faint)] mt-0.5">{sub}</p>}
       </div>
-      {icon && (
-        <div className="w-10 h-10 rounded-lg bg-primary-light flex items-center justify-center text-primary">
-          {icon}
-        </div>
-      )}
     </div>
   );
 }

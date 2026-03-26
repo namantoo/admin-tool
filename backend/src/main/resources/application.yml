@@ -11,7 +11,6 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true
 
 server:
   port: ${SERVER_PORT:8080}
@@ -21,7 +20,15 @@ app:
     secret: ${JWT_SECRET:change-this-secret-in-production-must-be-at-least-256-bits-long!!}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}   # 24 hours
 
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+  # Default admin created on first boot — override via env vars
+  seed:
+    admin-name:     ${SEED_ADMIN_NAME:Admin}
+    admin-email:    ${SEED_ADMIN_EMAIL:admin@admintool.com}
+    admin-password: ${SEED_ADMIN_PASSWORD:admin123}
+
 logging:
   level:
-    com.admintool: DEBUG
-    org.springframework.security: INFO
+    com.admintool: INFO
